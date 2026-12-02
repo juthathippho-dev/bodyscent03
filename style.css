@@ -1,0 +1,464 @@
+/* ==========================================================
+   Body Scent — shared theme (premium, minimal, airy)
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+Thai:wght@300;400;500;600&family=Sarabun:wght@300;400;500&display=swap");
+
+:root {
+  /* Base palette: white – cream – deep beige */
+  --white: #fdfcfa;
+  --cream: #f6f1e8;
+  --beige: #e9dfce;
+  --beige-deep: #cdbda2;
+  --ink: #2b2620;          /* soft dark brown-black */
+  --ink-soft: #6b6256;
+  --line: #3a332b;         /* thin dark line, softened with opacity below */
+  --line-soft: rgba(58, 51, 43, 0.22);
+
+  /* Accent: soft gold / bronze */
+  --accent: #a8864f;
+  --accent-deep: #8a6c3a;
+  --accent-tint: rgba(168, 134, 79, 0.12);
+
+  /* Mood colors — used only as small touches */
+  --mood-fresh: #3f6b4f;
+  --mood-sweet: #7d5f93;
+  --mood-confident: #44566a;
+  --mood-romance: #b4636b;
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-thai-serif: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Spacing scale (generous) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --space-7: 9rem;
+
+  --container: 1120px;
+  --container-narrow: 640px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-thai-serif);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  margin: 0 0 var(--space-2);
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.4; font-weight: 300; }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 300; }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 var(--space-3); color: var(--ink-soft); }
+
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid var(--accent-deep);
+  outline-offset: 4px;
+}
+
+::selection { background: var(--accent-tint); }
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(100% - 3rem, var(--container));
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(100% - 3rem, var(--container-narrow));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--space-6); }
+.section-cream { background: var(--cream); }
+.section-head { max-width: 36rem; margin-bottom: var(--space-5); }
+.text-center { text-align: center; }
+.text-center.section-head { margin-inline: auto; }
+
+/* Short bronze rule under a heading */
+.rule {
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--accent);
+  margin: var(--space-3) 0;
+  border: 0;
+}
+.text-center .rule { margin-inline: auto; }
+
+/* ---------- Header / nav ---------- */
+.site-header {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--white);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.site-nav { display: flex; gap: var(--space-4); }
+
+.site-nav a {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Buttons (thin line, soft dark) ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-thai-serif);
+  font-size: 0.98rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.95rem 2.6rem;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-accent { border-color: var(--accent-deep); color: var(--accent-deep); }
+.btn-accent:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--white); }
+
+.btn-sm { padding: 0.6rem 1.6rem; font-size: 0.9rem; }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-block: var(--space-7) var(--space-6);
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+}
+
+.hero .container-narrow { text-align: center; }
+.hero h1 { margin-bottom: var(--space-3); }
+.hero p { margin-bottom: var(--space-4); }
+
+/* ---------- Mood system ---------- */
+[data-mood="fresh"]     { --mood: var(--mood-fresh); }
+[data-mood="sweet"]     { --mood: var(--mood-sweet); }
+[data-mood="confident"] { --mood: var(--mood-confident); }
+[data-mood="romance"]   { --mood: var(--mood-romance); }
+
+/* small dot — next to headings, in icons, before labels */
+.mood-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mood, var(--accent));
+  margin-right: 0.6rem;
+  vertical-align: middle;
+}
+
+/* short colored rule under a mood heading */
+.mood-rule {
+  display: block;
+  width: 2rem;
+  height: 2px;
+  background: var(--mood, var(--accent));
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+/* ---------- Mood cards (home) ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.mood-card {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  padding: var(--space-4) var(--space-3);
+  transition: border-color 0.35s var(--ease);
+}
+
+.mood-card:hover { border-color: var(--line); }
+.mood-card h3 { margin-bottom: 0; }
+.mood-card p { font-size: 0.95rem; margin: 0; }
+
+/* ---------- Filter bar ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.filter-bar a,
+.filter-bar button {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 300;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.filter-bar a:hover,
+.filter-bar button:hover { color: var(--ink); }
+
+.filter-bar .active,
+.filter-bar [aria-current="true"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Product grid / card ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5) var(--space-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.product-card .thumb {
+  aspect-ratio: 4 / 5;
+  background: var(--cream);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+}
+
+.product-card .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card .meta {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.25rem;
+}
+
+.product-card h3 { font-size: 1.1rem; margin-bottom: var(--space-1); }
+
+.product-card .desc {
+  font-size: 0.93rem;
+  line-height: 1.75;
+  margin-bottom: var(--space-2);
+  flex-grow: 1;
+}
+
+.product-card .price {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--accent-deep);
+  margin-bottom: var(--space-2);
+}
+
+.product-card .btn { align-self: flex-start; }
+
+.empty-state {
+  padding-block: var(--space-5);
+  color: var(--ink-soft);
+}
+
+/* ---------- Forms (order) ---------- */
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--line-soft);
+  padding: var(--space-5) var(--space-4);
+}
+
+.field { margin-bottom: var(--space-4); }
+
+label {
+  display: block;
+  font-family: var(--font-thai-serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  padding: 0.7rem 0;
+  transition: border-color 0.3s var(--ease);
+}
+
+textarea { min-height: 7rem; resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-bottom-color: var(--accent-deep);
+}
+
+input[readonly] { color: var(--ink-soft); }
+
+/* ---------- Tables (admin) ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+th {
+  font-family: var(--font-thai-serif);
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--cream);
+  white-space: nowrap;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--accent-tint); }
+
+/* ---------- Thank-you / centered message ---------- */
+.message {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: var(--space-6);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.site-footer p { margin: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .mood-grid { grid-template-columns: repeat(2, 1fr); }
+  .section { padding-block: var(--space-5); }
+  .hero { padding-block: var(--space-6) var(--space-5); }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+
+  .container,
+  .container-narrow { width: min(100% - 2.5rem, var(--container)); }
+
+  .site-header .container { flex-direction: column; gap: var(--space-2); }
+  .site-nav { gap: var(--space-3); }
+
+  .mood-grid { grid-template-columns: 1fr; }
+  .product-grid { grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-2); }
+  .product-card .desc { display: none; }
+  .product-card .btn { width: 100%; text-align: center; padding-inline: 1rem; }
+
+  .form-card { padding: var(--space-4) var(--space-3); }
+  .btn { padding: 0.9rem 2rem; }
+  th, td { padding: 0.85rem 0.9rem; }
+}
+
+@media (max-width: 380px) {
+  .product-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
